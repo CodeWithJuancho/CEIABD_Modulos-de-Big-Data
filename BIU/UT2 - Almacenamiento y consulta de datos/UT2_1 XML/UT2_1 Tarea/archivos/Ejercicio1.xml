@@ -14,19 +14,147 @@ factura, pero siempre que lo hagan deberán tener los mismos valores (teléfono 
 	- El iva tiene que aparecer siempre, y su valor no puede contener caracteres especiales. -->
 <!-- ********************************************** -->
 <!-- DEFINICIÓN DEL TIPO DE DOCUMENTO -->
-<!-- Externa -->
-<!DOCTYPE factura SYSTEM ...>
-<!-- Interna -->
-<!DOCTYPE factura []>
+<!DOCTYPE factura [
+  <!ELEMENT factura (datos_empresa, datos_cliente, datos_factura)>
+  <!ATTLIST factura
+            n_fac ID #REQUIRED
+            xmlns:xsi CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+  <!ELEMENT datos_empresa (nombre, dir, poblacion, provincia, cif, telefono?, fax?)>
+  <!ELEMENT nombre (#PCDATA)>
+  <!ELEMENT dir (#PCDATA)>
+  <!ELEMENT poblacion (#PCDATA)>
+  <!ATTLIST poblacion cod_postal CDATA #REQUIRED>
+  <!ELEMENT provincia (#PCDATA)>
+  <!ELEMENT cif (#PCDATA)>
+  <!ELEMENT telefono (#PCDATA)>
+  <!ELEMENT fax (#PCDATA)>
+
+  <!ELEMENT datos_cliente (nombre, dir_env, poblacion, provincia)>
+  <!ATTLIST datos_cliente n_cli ID #REQUIRED>
+  <!ELEMENT dir_env (#PCDATA)>
+
+  <!ELEMENT datos_factura (fecha, linea+, base, cuota_iva, total)>
+  <!ATTLIST datos_factura
+            n_ped ID #REQUIRED
+            iva NMTOKEN #REQUIRED
+            f_pago (efectivo|tarjeta|plazos) #REQUIRED
+            moneda (euro) #REQUIRED>
+  <!ELEMENT fecha (#PCDATA)>
+  <!ELEMENT linea (ref, desc, cant, precio, importe)>
+  <!ELEMENT ref (#PCDATA)>
+  <!ELEMENT desc (#PCDATA)>
+  <!ELEMENT cant (#PCDATA)>
+  <!ELEMENT precio (#PCDATA)>
+  <!ELEMENT importe (#PCDATA)>
+  <!ELEMENT base (#PCDATA)>
+  <!ELEMENT cuota_iva (#PCDATA)>
+  <!ELEMENT total (#PCDATA)>
+]>
 <!-- ********************************************** -->
-<factura n_fac="f999">
+
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Importe">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+(,[0-9]{2})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="factura">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="datos_empresa">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombre" type="xs:string"/>
+              <xs:element name="dir" type="xs:string"/>
+              <xs:element name="poblacion">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="cod_postal" type="xs:string" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="provincia" type="xs:string"/>
+              <xs:element name="cif" type="xs:string"/>
+              <xs:element name="telefono" type="xs:string" minOccurs="0" fixed="917776688"/>
+              <xs:element name="fax" type="xs:string" minOccurs="0" fixed="917776699"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="datos_cliente">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombre" type="xs:string"/>
+              <xs:element name="dir_env" type="xs:string"/>
+              <xs:element name="poblacion">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="cod_postal" type="xs:string" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="provincia" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="n_cli" type="xs:ID" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="datos_factura">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha" type="xs:string"/>
+              <xs:element name="linea" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ref" type="xs:string"/>
+                    <xs:element name="desc" type="xs:string"/>
+                    <xs:element name="cant" type="xs:positiveInteger"/>
+                    <xs:element name="precio" type="Importe"/>
+                    <xs:element name="importe" type="Importe"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="base" type="Importe"/>
+              <xs:element name="cuota_iva" type="Importe"/>
+              <xs:element name="total" type="Importe"/>
+            </xs:sequence>
+            <xs:attribute name="n_ped" type="xs:ID" use="required"/>
+            <xs:attribute name="iva" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="f_pago" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="efectivo"/>
+                  <xs:enumeration value="tarjeta"/>
+                  <xs:enumeration value="plazos"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="moneda" type="xs:string" use="required" fixed="euro"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="n_fac" type="xs:ID" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+<!-- ********************************************** -->
+
+<factura xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="Ejercicio1.xsd"
+         n_fac="f999">
 	<datos_empresa>
 		<nombre>Equipos Digitales S.L.</nombre>
 		<dir>Av. Valladolid</dir>
 		<poblacion cod_postal="28043">Madrid</poblacion>
 		<provincia>Madrid</provincia>
 		<cif>Q-9876543</cif>
-		<telefono />
+		<telefono>917776688</telefono>
 	</datos_empresa>
 
 	<datos_cliente n_cli="c879">
