@@ -39,8 +39,7 @@
             <li><xsl:value-of select="."/></li>
           </xsl:otherwise>
         </xsl:choose>
-        <!-- <li><xsl:value-of select="."/></li> -->
       </xsl:for-each>
-      </ul>
+    </ul>
   </xsl:template>
 </xsl:stylesheet>
