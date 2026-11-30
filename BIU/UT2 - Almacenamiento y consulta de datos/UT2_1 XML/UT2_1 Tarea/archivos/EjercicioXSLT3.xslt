@@ -16,14 +16,9 @@
   </xsl:template>
   <xsl:template match="ciclo">
     <h3><xsl:value-of select="nombre"/></h3>
-    <dl>
-      <dt>Código</dt>
-      <dd><xsl:value-of select="@id"/></dd>
-      <dt>Grado</dt>
-      <dd><xsl:value-of select="grado"/></dd>
-      <dt>Año del drecto</dt>
-      <dd><xsl:value-of select="decretoTitulo/@año"/></dd>
-    </dl>
+    <p>Ciclo Formativo de Grado <xsl:value-of select="grado"/>. 
+      Código: "<xsl:value-of select="@id"/>". 
+      Decreto del año <xsl:value-of select="decretoTitulo/@año"/>.</p>
   </xsl:template>
   <xsl:template match="cursos_especializacion">
     <h2>Cursos de Especialización</h2>
@@ -31,18 +26,21 @@
   </xsl:template>
   <xsl:template match="curso_especializacion">
     <h3><xsl:value-of select="nombre"/></h3>
-    <dl>
-      <dt>Código</dt>
-      <dd><xsl:value-of select="@id"/></dd>
-      <dt>Año del drecto</dt>
-      <dd><xsl:value-of select="decretoTitulo/@año"/></dd>
-      <dt>Acceso desde:</dt>
-      <dd>
-        <ul><xsl:apply-templates /></ul>
-      </dd>
-    </dl>
-  </xsl:template>
-  <xsl:template match="ciclo_previo">
-    <xsl:value-of select="ciclo_previo"/>
+    <p>Curso de Especialización. Código: "<xsl:value-of select="@id"/>". 
+      Decreto del año <xsl:value-of select="decretoTitulo/@año"/>.</p>
+    <p>Acceso desde los ciclos:</p>
+    <ul>
+      <xsl:for-each select="ciclo_previo">
+        <xsl:choose>
+          <xsl:when test="//ciclo[@id = current()]">
+          <li><xsl:value-of select="."/>: <xsl:value-of select="//ciclo[@id = current()]/nombre"/></li>
+          </xsl:when>
+          <xsl:otherwise>
+            <li><xsl:value-of select="."/></li>
+          </xsl:otherwise>
+        </xsl:choose>
+        <!-- <li><xsl:value-of select="."/></li> -->
+      </xsl:for-each>
+      </ul>
   </xsl:template>
 </xsl:stylesheet>
