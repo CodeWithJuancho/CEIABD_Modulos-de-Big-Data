@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<factura numero="T190030" tipo="simplificada" moneda="euro">
+<facturas>
+  <factura numero="T190030" tipo="simplificada" moneda="euro">
   <emisor>
     <nombre>Holded SA</nombre>
     <direccion>
@@ -98,4 +99,135 @@
   <pago metodo="transferencia">
     <iban>ES66210064184012345679</iban>
   </pago>
-</factura>
+  </factura>
+
+  <factura numero="T210001" tipo="simplificada" moneda="euro">
+    <emisor>
+      <nombre>Holded SA</nombre>
+      <direccion>
+        <calle>Joan de Borbó, 101</calle>
+        <codigo_postal>08001</codigo_postal>
+        <poblacion>Barcelona</poblacion>
+        <provincia>Barcelona</provincia>
+        <pais>España</pais>
+      </direccion>
+      <identificacion_fiscal>XXXXXXXXX</identificacion_fiscal>
+      <email>aldo.solanas@holded.com</email>
+      <telefono>932 710 167</telefono>
+    </emisor>
+
+    <receptor>
+      <nombre>Cliente Particular</nombre>
+      <identificacion_fiscal>YYYYYYYYY</identificacion_fiscal>
+      <telefono>600 123 456</telefono>
+    </receptor>
+
+    <fecha>2021-01-01</fecha>
+
+    <lineas>
+      <linea>
+        <concepto>Tabla de surf</concepto>
+        <descripcion>Modelo 6.4</descripcion>
+        <precio_unitario>350.00</precio_unitario>
+        <unidades>1</unidades>
+        <subtotal>350.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>423.50</total>
+      </linea>
+      <linea>
+        <concepto>Traje de neopreno</concepto>
+        <descripcion>Traje integral 3/2 mm</descripcion>
+        <precio_unitario>80.00</precio_unitario>
+        <unidades>2</unidades>
+        <subtotal>160.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>193.60</total>
+      </linea>
+      <linea>
+        <concepto>Cera para tabla</concepto>
+        <descripcion>Agua fría</descripcion>
+        <precio_unitario>5.00</precio_unitario>
+        <unidades>6</unidades>
+        <subtotal>30.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>36.30</total>
+      </linea>
+      <linea>
+        <concepto>Invento de surf</concepto>
+        <descripcion>7 pies</descripcion>
+        <precio_unitario>25.00</precio_unitario>
+        <unidades>1</unidades>
+        <subtotal>25.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>30.25</total>
+      </linea>
+    </lineas>
+
+    <resumen>
+      <base_imponible>565.00</base_imponible>
+      <iva_porcentaje>21</iva_porcentaje>
+      <cuota_iva>118.65</cuota_iva>
+      <total>683.65</total>
+    </resumen>
+
+    <pago metodo="transferencia">
+      <iban>ES66210064184012345679</iban>
+    </pago>
+  </factura>
+
+  <factura numero="T210002" tipo="simplificada" moneda="euro">
+    <emisor>
+      <nombre>Holded SA</nombre>
+      <direccion>
+        <calle>Joan de Borbó, 101</calle>
+        <codigo_postal>08001</codigo_postal>
+        <poblacion>Barcelona</poblacion>
+        <provincia>Barcelona</provincia>
+        <pais>España</pais>
+      </direccion>
+      <identificacion_fiscal>XXXXXXXXX</identificacion_fiscal>
+      <email>aldo.solanas@holded.com</email>
+      <telefono>932 710 167</telefono>
+    </emisor>
+
+    <receptor>
+      <nombre>Escuela de Surf Costa Brava</nombre>
+      <identificacion_fiscal>ZZZZZZZZZ</identificacion_fiscal>
+      <telefono>972 555 888</telefono>
+    </receptor>
+
+    <fecha>2021-03-15</fecha>
+
+    <lineas>
+      <linea>
+        <concepto>Gorra de surf</concepto>
+        <descripcion>Azul marino</descripcion>
+        <precio_unitario>18.00</precio_unitario>
+        <unidades>2</unidades>
+        <subtotal>36.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>43.56</total>
+      </linea>
+      <linea>
+        <concepto>Calcetines de neopreno</concepto>
+        <descripcion>Talla 42</descripcion>
+        <precio_unitario>20.00</precio_unitario>
+        <unidades>1</unidades>
+        <subtotal>20.00</subtotal>
+        <iva_porcentaje>21</iva_porcentaje>
+        <total>24.20</total>
+      </linea>
+    </lineas>
+
+    <resumen>
+      <base_imponible>56.00</base_imponible>
+      <iva_porcentaje>21</iva_porcentaje>
+      <cuota_iva>11.76</cuota_iva>
+      <total>67.76</total>
+    </resumen>
+
+    <pago metodo="transferencia">
+      <iban>ES66210064184012345679</iban>
+    </pago>
+  </factura>
+</facturas>
