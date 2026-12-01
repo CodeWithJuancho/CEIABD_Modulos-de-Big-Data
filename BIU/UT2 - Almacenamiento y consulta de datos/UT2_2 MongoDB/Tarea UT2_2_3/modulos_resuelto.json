@@ -1,0 +1,5 @@
+{"_id":"SAA","dificultad":"baja","matriculados":70,"nombre":{"acronimo":"SAA","nombreCompleto":"Sistemas de AA"}}
+{"_id":"MIA","dificultad":"media","matriculados":50,"nombre":{"acronimo":"MIA","nombreCompleto":"Modelos de IA"}}
+{"_id":"PIA","dificultad":"media","matriculados":50,"nombre":{"acronimo":"PIA"}}
+{"_id":"BIU","dificultad":"baja","matriculados":70,"nombre":{"acronimo":"BIU"}}
+{"_id":"SPS","dificultad":"media","matriculados":60,"nombre":{"acronimo":"SPS"}}
