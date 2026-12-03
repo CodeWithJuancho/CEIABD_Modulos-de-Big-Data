@@ -1,0 +1,5 @@
+{"_id":{"$oid":"6b05d6c5e9c690c5ebab20c2"},"nombre":{"acronimo":"MIA","nombreCompleto":"Modelos de IA"},"dificultad":"media","matriculados":50}
+{"_id":{"$oid":"6b05d7e0e9c690c5ebab20c4"},"nombre":"BIU","dificultad":"baja","matriculados":70}
+{"_id":{"$oid":"6b05d7e0e9c690c5ebab20c5"},"nombre":"SPS","dificultad":"media","matriculados":60}
+{"_id":{"$oid":"6b05d7e0e9c690c5ebab20c6"},"nombre":{"acronimo":"SAA","nombreCompleto":"Sistemas de AA"},"dificultad":"baja","matriculados":70}
+{"_id":{"$oid":"6b05d877b31f5e7c5a23b51b"},"nombre":"PIA","dificultad":"media","matriculados":50}

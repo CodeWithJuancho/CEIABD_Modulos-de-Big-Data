@@ -1,0 +1,3 @@
+{"_id":{"$oid":"6b0867f4072c011438cbce65"},"nombre":"Carlitos","nacimiento":{"$date":"2010-10-10T00:00:00Z"},"direccion":{"calle":"Martinez Munuera","codigoPostal":35500,"ciudad":"Arrecife"},"anoEscolar":2026}
+{"_id":{"$oid":"6b0868c5072c011438cbce66"},"nombre":"Danielsito","nacimiento":{"$date":"2010-10-10T00:00:00Z"},"direccion":{"calle":"Martinez Munuera","codigoPostal":35500,"ciudad":"Arrecife"},"anoEscolar":2026,"asignaturas":["MIA","PIA","SAA","BIU","SPS"]}
+{"_id":{"$oid":"6b08690b072c011438cbce67"},"nombre":"Danielsito","nacimiento":{"$date":"2010-10-10T00:00:00Z"},"direccion":{"calle":"Martinez Munuera","codigoPostal":35500,"ciudad":"Arrecife"},"anoEscolar":2026,"asignaturas":[{"nombre":"MIA"},{"nombre":"SPS"}]}
