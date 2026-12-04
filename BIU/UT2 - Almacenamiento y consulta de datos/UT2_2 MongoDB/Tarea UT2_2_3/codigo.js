@@ -62,6 +62,135 @@ db.runCommand({
     validationAction: "error"
 });
 
+const esquemaAlumnos3a = {
+    $jsonSchema: {
+        bsonType: "object",
+        required: ["_id", "nombre", "nacimiento", "direccion", "anoEscolar", "asignaturas"],
+        properties: {
+            _id: { bsonType: "string"},
+            nombre: { bsonType: "string" },
+            nacimiento: { bsonType: "date"},
+            direccion: {
+                bsonType: "object",
+                required: ["calle", "codigoPostal", "ciudad"],
+                properties: {
+                    calle: { bsonType: "string" },
+                    codigoPostal: { bsonType: "string" },
+                    ciudad: { bsonType: "string" }
+                }
+            },
+            anoEscolar: { bsonType: "int" },
+            asignaturas: {
+                bsonType: "array",
+                items: { bsonType: "string" }
+            },
+            modulos: {
+                bsonType: "array",
+                items: { bsonType: "string" }
+            }
+        }
+    }
+};
+
+db.runCommand({
+    collMod: "alumnos",
+    validator: esquemaAlumnos3a,
+    validationLevel: "strict",
+    validationAction: "error"
+});
+
+// 1. Obtenemos todos los IDs existentes en la colección "modulos" y los guardamos en un Set para búsqueda instantánea
+const modulosValidos = new Set(
+  db.modulos.find({}, { _id: 1 }).map(doc => doc._id)
+);
+
+const operacionesBulk = [];
+
+// 2. Recorremos los documentos de "alumnos" que tengan el array "asignaturas"
+db.alumnos.find({ asignaturas: { $exists: true, $type: "array" } }).forEach(alumno => {
+  
+  // Filtramos las asignaturas del alumno que coinciden con un _id válido en "modulos"
+  const modulosAInsertar = alumno.asignaturas.filter(asig => modulosValidos.has(asig));
+
+  // 3. Si hay coincidencias, preparamos la actualización
+  if (modulosAInsertar.length > 0) {
+    operacionesBulk.push({
+      updateOne: {
+        filter: { _id: alumno._id },
+        // $addToSet + $each añade los elementos al array "modulos" evitando duplicados
+        update: { 
+          $addToSet: { 
+            modulos: { $each: modulosAInsertar } 
+          } 
+        }
+      }
+    });
+  }
+});
+
+// 4. Ejecutamos todas las actualizaciones de golpe si hay cambios que hacer
+if (operacionesBulk.length > 0) {
+  const resultado = db.alumnos.bulkWrite(operacionesBulk);
+  print(`Proceso finalizado. Documentos modificados: ${resultado.modifiedCount}`);
+} else {
+  print("No se encontraron coincidencias para actualizar.");
+}
+
+// Script quitar duplicados
+
+db.alumnos.updateMany(
+  { modulos: { $exists: true, $type: "array" } },
+  [{ $set: { modulos: { $setUnion: ["$modulos", []] } } }]
+);
+
+// 3c
+
+const esquemaAlumnos3c = {
+    $jsonSchema: {
+        bsonType: "object",
+        required: ["_id", "nombre", "nacimiento", "direccion", "anoEscolar", "asignaturas"],
+        properties: {
+            _id: { bsonType: "string" },
+            nombre: { bsonType: "string" },
+            nacimiento: { bsonType: "date" },
+            direccion: {
+                bsonType: "object",
+                required: ["calle", "codigoPostal", "ciudad"],
+                properties: {
+                    calle: { bsonType: "string" },
+                    codigoPostal: { bsonType: "string" },
+                    ciudad: { bsonType: "string" }
+                }
+            },
+            anoEscolar: { bsonType: "int" },
+            asignaturas: {
+                bsonType: "array",
+                items: { bsonType: "string" }
+            },
+            modulos: {
+                bsonType: "array",
+                uniqueItems: true,
+                items: { bsonType: "string" }
+            }
+        }
+    }
+};
+
+db.runCommand({
+    collMod: "alumnos",
+    validator: esquemaAlumnos3c,
+    validationLevel: "strict",
+    validationAction: "error"
+});
+
+
+db.alumnos.updateOne(
+    {}, 
+    { $push: { modulos: 123 } }
+);
+
+////////////////////////////////////////////////////////////////////////////////
+
 const esquemaModulos = {
     $jsonSchema: {
         bsonType: "object",
@@ -203,3 +332,116 @@ db.modulos_origen.find().forEach(doc => {
 });
 
 print("Total módulos migrados: " + contadorModulos);
+
+// 4 //
+
+// db.alumnos.aggregate([
+//   {
+//     $match: {
+//       _id: "ALU-0003"
+//     }
+//   },
+//   {
+//     $lookup: {
+//       from: "modulos",
+//       localField: "modulos",
+//       foreignField: "_id",
+//       as: "modulosAlumno"
+//     }
+//   },
+//   {
+//     $project: {
+//       _id: 0,
+//       idAlumno: "$_id",
+//       modulos: "$modulos",
+//       nombresCompletos: "$modulosAlumno.nombre.nombreCompleto"
+//     }
+//   }
+// ]);
+
+db.alumnos.aggregate([
+  {
+    $match: {
+      _id: "ALU-0003"
+    }
+  },
+  {
+    $lookup: {
+      from: "modulos",
+      localField: "modulos",
+      foreignField: "_id",
+      as: "modulosAlumno"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      idAlumno: "$_id",
+      modulos: "$modulosAlumno.nombre.nombreCompleto"
+    }
+  }
+]);
+
+db.modulos.aggregate([
+  {
+    $match: {
+      _id: "MIA"
+    }
+  },
+  {
+    $lookup: {
+      from: "alumnos",
+      localField: "_id",
+      foreignField: "modulos",
+      as: "alumnosMatriculados"
+    }
+  },
+  {
+    $project: {
+      _id: 1,
+      nombreModulo: "$nombre.nombreCompleto",
+      alumnosIds: "$alumnosMatriculados._id"
+    }
+  }
+]);
+
+// c //
+
+db.alumnos.updateOne(
+  { _id: "ALU-0003" },
+  { $addToSet: { modulos: "INVENTADO" } }
+);
+
+db.alumnos.aggregate([
+  {
+    $lookup: {
+      from: "modulos",
+      localField: "modulos",
+      foreignField: "_id",
+      as: "modulosEncontrados"
+    }
+  },
+  {
+    $project: {
+      _id: 1,
+      nombre: 1,
+      referenciasRotas: {
+        $setDifference: ["$modulos", "$modulosEncontrados._id"]
+      }
+    }
+  },
+  {
+    $match: {
+      "referenciasRotas.0": { $exists: true }
+    }
+  }
+]);
+
+db.alumnos.updateOne(
+  { _id: "ALU-0003" },
+  { $pull: { modulos: "INVENTADO" } }
+);
+
+mongoexport --db=tarea3 --collection=alumnos --out=alumnos_resuelto.json --jsonArray --pretty
+
+mongoexport --db=tarea3 --collection=modulos --out=modulos_resuelto.json --jsonArray --pretty

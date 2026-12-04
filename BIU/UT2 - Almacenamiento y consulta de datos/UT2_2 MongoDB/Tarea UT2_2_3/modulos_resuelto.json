@@ -1,0 +1,46 @@
+[{
+	"_id": "PIA",
+	"nombre": {
+		"acronimo": "PIA",
+		"nombreCompleto": "PIA"
+	},
+	"dificultad": "media",
+	"matriculados": 50
+},
+{
+	"_id": "SAA",
+	"nombre": {
+		"acronimo": "SAA",
+		"nombreCompleto": "Sistemas de AA"
+	},
+	"dificultad": "baja",
+	"matriculados": 70
+},
+{
+	"_id": "BIU",
+	"nombre": {
+		"acronimo": "BIU",
+		"nombreCompleto": "BIU"
+	},
+	"dificultad": "baja",
+	"matriculados": 70
+},
+{
+	"_id": "MIA",
+	"nombre": {
+		"acronimo": "MIA",
+		"nombreCompleto": "Modelos de IA"
+	},
+	"dificultad": "media",
+	"matriculados": 50
+},
+{
+	"_id": "SPS",
+	"nombre": {
+		"acronimo": "SPS",
+		"nombreCompleto": "SPS"
+	},
+	"dificultad": "media",
+	"matriculados": 60
+}]
+
